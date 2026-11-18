@@ -92,7 +92,6 @@ function renderVisitorCounter() {
 
 function fetchVisitorCount() {
   var today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-  var NS = "smdlab22-github-io";
   var SK = "smdlab-vc";
 
   /* \uAC19\uC740 \uC138\uC158(\uD0ED)\uC5D0\uC11C \uC774\uBBF8 \uCE74\uC6B4\uD2B8\uD588\uC73C\uBA74 \uCE90\uC2DC \uC0AC\uC6A9 */
@@ -108,16 +107,56 @@ function fetchVisitorCount() {
     }
   } catch (e) {}
 
-  var base = "https://abacus.jasoncameron.dev";
-  Promise.all([
-    fetch(base + "/hit/" + NS + "/visits-total").then(function(r){ return r.json(); }),
-    fetch(base + "/hit/" + NS + "/visits-" + today).then(function(r){ return r.json(); }),
-  ]).then(function(res) {
-    _vcTotal = res[0].value;
-    _vcToday = res[1].value;
-    try { sessionStorage.setItem(SK, JSON.stringify({ dt: today, td: _vcToday, tt: _vcTotal })); } catch(e){}
-    renderVisitorCounter();
-  }).catch(function() { /* API \uBD88\uAC00 \uC2DC \uCE74\uC6B4\uD130 \uC228\uAE40 */ });
+  /* 5\uCD08 \uD0C0\uC784\uC544\uC6C3 fetch */
+  function fetchJSON(url) {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var tid = ctrl ? setTimeout(function(){ ctrl.abort(); }, 5000) : null;
+    return fetch(url, ctrl ? { signal: ctrl.signal } : {})
+      .then(function(r){ if (tid) clearTimeout(tid); if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
+  var NS = "smdlab22-github-io";
+
+  /* Primary: Abacus API */
+  function tryAbacus() {
+    var base = "https://abacus.jasoncameron.dev";
+    return Promise.all([
+      fetchJSON(base + "/hit/" + NS + "/visits-total"),
+      fetchJSON(base + "/hit/" + NS + "/visits-" + today)
+    ]).then(function(r){
+      if (typeof r[0].value !== "number" || typeof r[1].value !== "number") throw new Error("bad");
+      return { total: r[0].value, daily: r[1].value };
+    });
+  }
+
+  /* Fallback: CountAPI revival */
+  function tryCountAPI() {
+    var base = "https://countapi.mileshilliard.com/api/v1";
+    return Promise.all([
+      fetchJSON(base + "/hit/smdlab22-visits-total"),
+      fetchJSON(base + "/hit/smdlab22-visits-" + today)
+    ]).then(function(r){
+      if (typeof r[0].value !== "number" || typeof r[1].value !== "number") throw new Error("bad");
+      return { total: r[0].value, daily: r[1].value };
+    });
+  }
+
+  var offset = (typeof LAB_DATA !== "undefined" && LAB_DATA.site && LAB_DATA.site.visitorOffset) || 0;
+
+  tryAbacus()
+    .catch(function(e){
+      console.warn("[SMD] Abacus failed:", e.message, "\u2014 trying fallback");
+      return tryCountAPI();
+    })
+    .then(function(d){
+      _vcTotal = d.total + offset;
+      _vcToday = d.daily;
+      try { sessionStorage.setItem(SK, JSON.stringify({ dt: today, td: _vcToday, tt: _vcTotal })); } catch(e){}
+      renderVisitorCounter();
+    })
+    .catch(function(e){
+      console.warn("[SMD] All counter APIs failed:", e.message);
+    });
 }
 
 function updateLangToggleLabel() {

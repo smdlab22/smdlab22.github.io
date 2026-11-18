@@ -32,7 +32,11 @@ const LAB_DATA = {
       "Lab: Seoho Bldg. 005A",
     ],
     email: "bhryu@inha.ac.kr",
-    lastUpdated: "2026.09",
+    lastUpdated: "2026.11",
+
+    // 방문자 카운터 초기 오프셋 (이전 API 데이터 소실분 보정용)
+    // 카운터 API가 리셋될 때 여기에 이전 누적값을 넣으면 됩니다.
+    visitorOffset: 0,
   },
 
   // ── 내비게이션 메뉴 ─────────────────────────────────────
