@@ -200,6 +200,33 @@ const LAB_DATA = {
       linesEn: ["Inha University, Mechanical Engineering"],
       photo: "images/member-sjk.jpg",
     },
+    {
+      role: "undergraduate",
+      name: "장건우",
+      titleKr: "학부연구생",
+      titleEn: "Undergraduate Researcher",
+      linesKr: ["인하대학교 기계공학과"],
+      linesEn: ["Inha University, Mechanical Engineering"],
+      photo: "",
+    },
+    {
+      role: "undergraduate",
+      name: "조헌우",
+      titleKr: "학부연구생",
+      titleEn: "Undergraduate Researcher",
+      linesKr: ["인하대학교 기계공학과"],
+      linesEn: ["Inha University, Mechanical Engineering"],
+      photo: "",
+    },
+    {
+      role: "undergraduate",
+      name: "변희찬",
+      titleKr: "학부연구생",
+      titleEn: "Undergraduate Researcher",
+      linesKr: ["인하대학교 기계공학과"],
+      linesEn: ["Inha University, Mechanical Engineering"],
+      photo: "",
+    },
 
     // ── Alumni (졸업생) ──
     {
