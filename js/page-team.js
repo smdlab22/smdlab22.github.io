@@ -25,6 +25,7 @@ function renderMemberCard(m) {
 
 function renderPage() {
   const pi = LAB_DATA.team.find((m) => m.role === "pi");
+  const researchers = LAB_DATA.team.filter((m) => m.role === "researcher");
   const grads = LAB_DATA.team.filter((m) => m.role === "student");
   const ugrads = LAB_DATA.team.filter((m) => m.role === "undergraduate");
   const alumni = LAB_DATA.team.filter((m) => m.role === "alumni");
@@ -45,6 +46,15 @@ function renderPage() {
       </div>
     `;
   }
+
+  /* ── 연구원 ── */
+  const researcherSection = document.getElementById("team-researcher-section");
+  const researcherGrid = document.getElementById("team-researcher-grid");
+  if (researcherGrid) {
+    researcherGrid.innerHTML = "";
+    researchers.forEach((m) => researcherGrid.appendChild(renderMemberCard(m)));
+  }
+  if (researcherSection) researcherSection.style.display = researchers.length ? "" : "none";
 
   /* ── 대학원생 ── */
   const gradSection = document.getElementById("team-grad-section");

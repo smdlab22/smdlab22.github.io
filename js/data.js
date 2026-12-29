@@ -32,7 +32,7 @@ const LAB_DATA = {
       "Lab: Seoho Bldg. 005A",
     ],
     email: "bhryu@inha.ac.kr",
-    lastUpdated: "2026.11",
+    lastUpdated: "2026.12",
 
     // 방문자 카운터 초기 오프셋 (이전 API 데이터 소실분 보정용)
     // 카운터 API가 리셋될 때 여기에 이전 누적값을 넣으면 됩니다.
@@ -133,24 +133,15 @@ const LAB_DATA = {
       ],
       photo: "images/member-ryu.jpg",
     },
+    // ── 연구원 ──
     {
-      role: "student",
-      name: "Hak Jun Lee",
-      nameKr: "이학준",
-      titleKr: "석사과정",
-      titleEn: "Master Course",
-      linesKr: ["2025.03 입학, 인하대학교 기계공학과"],
-      linesEn: ["Since 2025.03, Inha University, Mechanical Engineering"],
-      photo: "images/member-hakjun.jpg",
-    },
-    {
-      role: "student",
+      role: "researcher",
       name: "Se Eung Ahn",
       nameKr: "안세응",
-      titleKr: "석사과정",
-      titleEn: "Master Course",
-      linesKr: ["2025.03 입학, 인하대학교 기계공학과"],
-      linesEn: ["Since 2025.03, Inha University, Mechanical Engineering"],
+      titleKr: "연구원",
+      titleEn: "Researcher",
+      linesKr: ["인하대학교 기계공학과"],
+      linesEn: ["Inha University, Mechanical Engineering"],
       photo: "images/member-seeung.jpg",
     },
 
@@ -175,15 +166,6 @@ const LAB_DATA = {
     },
     {
       role: "undergraduate",
-      name: "이찬규",
-      titleKr: "학부연구생",
-      titleEn: "Undergraduate Researcher",
-      linesKr: ["인하대학교 기계공학과"],
-      linesEn: ["Inha University, Mechanical Engineering"],
-      photo: "images/member-ckl.jpg",
-    },
-    {
-      role: "undergraduate",
       name: "이찬",
       titleKr: "학부연구생",
       titleEn: "Undergraduate Researcher",
@@ -202,39 +184,12 @@ const LAB_DATA = {
     },
     {
       role: "undergraduate",
-      name: "서윤수",
-      titleKr: "학부연구생",
-      titleEn: "Undergraduate Researcher",
-      linesKr: ["인하대학교 기계공학과"],
-      linesEn: ["Inha University, Mechanical Engineering"],
-      photo: "",
-    },
-    {
-      role: "undergraduate",
-      name: "조찬민",
-      titleKr: "학부연구생",
-      titleEn: "Undergraduate Researcher",
-      linesKr: ["인하대학교 기계공학과"],
-      linesEn: ["Inha University, Mechanical Engineering"],
-      photo: "images/member-cmc.jpg",
-    },
-    {
-      role: "undergraduate",
       name: "김수현",
       titleKr: "학부연구생",
       titleEn: "Undergraduate Researcher",
       linesKr: ["인하대학교 기계공학과"],
       linesEn: ["Inha University, Mechanical Engineering"],
       photo: "images/member-shk.jpg",
-    },
-    {
-      role: "undergraduate",
-      name: "이다연",
-      titleKr: "학부연구생",
-      titleEn: "Undergraduate Researcher",
-      linesKr: ["인하대학교 기계공학과"],
-      linesEn: ["Inha University, Mechanical Engineering"],
-      photo: "images/member-dyl.jpg",
     },
     {
       role: "undergraduate",
@@ -247,16 +202,16 @@ const LAB_DATA = {
     },
 
     // ── Alumni (졸업생) ──
-    // 졸업생이 생기면 아래처럼 추가하세요.
-    // {
-    //   role: "alumni",
-    //   name: "졸업생 이름",
-    //   titleKr: "석사 졸업 (2026)",
-    //   titleEn: "M.S. (2026)",
-    //   linesKr: ["현재 소속"],
-    //   linesEn: ["Current affiliation"],
-    //   photo: "",
-    // },
+    {
+      role: "alumni",
+      name: "Hak Jun Lee",
+      nameKr: "이학준",
+      titleKr: "석사 졸업 (2026)",
+      titleEn: "M.S. (2026)",
+      linesKr: ["인하대학교 기계공학과"],
+      linesEn: ["Inha University, Mechanical Engineering"],
+      photo: "images/member-hakjun.jpg",
+    },
   ],
 
   // ── 논문 목록 (인용 표기는 국제 학술 관례에 따라 언어에 관계없이 원문 그대로 둡니다) ──
